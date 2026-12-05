@@ -1,5 +1,4 @@
-# SARS-CoV-2 Risk classifications based on chronich medical conditions
-
+# Medical risk classification for severe COVID-19 based on chronic medical conditions: comparative analysis of classifications
 
 ## PROJECT OVERVIEW
 CoviCron (Covid-19 and Chronic illness interactions in transmission dynamics) aims to project SARS-CoV-2 transmission dynamics and evaluate the impact of public health interventions in the population of the Netherlands stratified by age and risk due to chronic conditions. We are extending an existing age-stratified mathematical model previously validated against real COVID-19 data to include stratification by risk due to chronic conditions.
@@ -41,8 +40,6 @@ References:
 >Rijksinstituut voor Volksgezondheid en Milieu. The National Immunisation Programme in the Netherlands. Surveillance and Developments in 2021-2022. https://rivm.openrepository.com/handle/10029/625373 (2021).
 
 
-
-
 ### Definition COVID-19 hospitalization
 
 COVID-19 Hospitalization was defined as hospital admission for at least 24 hours and i) a primary diagnosis with ICD-10 code U071, U072, or U109; or ii) a secondary diagnosis with ICD-10 code U071, U072, or U109 combined with a primary code of respiratory illness (defined as any of the ICD-10 J-codes). This definition was based on prior research in Norway14.
@@ -50,43 +47,7 @@ COVID-19 Hospitalization was defined as hospital admission for at least 24 hours
 ### Definition COVID-19 death
 Death due to COVID-19 was defined as individuals with either i) COVID-19 listed as the primary cause of death (ICD-10 codes U071, U072, or U109 or ii) with a COVID-19 hospitalization in the 7 days preceding date of death. In the Dutch data registry, only the second definition was used, because cause of death was not available in death registry. 
 
-
-### Overview Databases
-The following databases were used (a link to the description of the data is provided):
-
-## Population Registry (provided by Statistics Netherlands)
-
-This dataset contains all individuals registered in the Netherlands. The following information was extracted: age.
-For more detailed information: 
-
-> https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/gbapersoontab-persoonskenmerken-van-personen-in-de-brp
-
-### CIMS (provided by Statistics Netherlands) 
-
-This dataset contains information about COVID-19 vaccines administered in the Netherlands for individuals who gave permission to be registered (basic series: 93%, booster (95-99%). The following information was extracted: date of vaccination and type of vaccination.
-For more detailed information: 
-
-> https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/cims-covid-vaccinatie-informatie-en-monitoringssysteem
-
-### GGDCOVID19BM (provided by Statistics Netherlands)
-
-This dataset contains information on the reported COVID-19 cases. The following information was extracted: date of positive COVID-19 reporting.
-For more detailed information: 
-
-> https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/ggd-covid19-besmettingsmeldingen
-
-### Dutch Hospital Discharge Registry (provided by Dutch Hospital Data) 
-This dataset contains the diagnosis and date of hospitalization from all hospitals in the Netherlands. The following information was extracted: date of hospital admission and discharge, and diagnosis codes registered during admission.
-
-For more detailed information: 
-
-> https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/lbzbasistab-ziekenhuisopnamen-lbz and > https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/microdatabestanden/lbzdiagnosentab-diagnosen-bij-ziekenhuisopnamen--lbz--
-
-The aggregated data were added to the ``` data ``` folder for convenience.
-
-
-
-### OS requirements
+## OS requirements
 
 Minimal Necessary Requirements to access the Remote Access Research Environment of Statistics Netherlands:
 
@@ -102,14 +63,13 @@ To access the Remote Access Research Environment of Statistics Netherlands, we u
 - VMware Horizon Client Version 2203 Build 8.5.0.
 - Statistics Netherlands provided Windows 11 Enterprise Version 23H2 for R.
 
-### Hardware requirements
+## Hardware requirements
 
-Statistics Netherlands: A standard computer to log onto the Remote Access Research Environment of Statistics Netherlands. 
-Statistics Netherlands: A standard computer to log onto the Service for Sensitive Data Norway. 
+Statistics Netherlands and Norway: A standard computer to log onto the Remote Access Research Environment of Statistics Netherlands and TSD (Tjeneste for Sensitive Data) facilities, owned by the University of Oslo. 
 
 ## Installation guide
 
-Statistics Netherlands provides the following R Version and packages that were used to aggregate data:
+The following R Version and packages that were used to aggregate data:
 
 - R Version 4.2.3
   
@@ -150,3 +110,37 @@ Statistics Netherlands provides the following R Version and packages that were u
 Access to the Remote Access Research Environment of Statistics Netherlands can be requested on 
 
 > https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/microdata-zelf-onderzoek-doen/aanvraag-toegang-microdata
+
+
+
+## Reproducibility
+All data processing, statistical analyses and figure generation were performed in R. The repository contains the R scripts used to define the risk classifications, perform the analyses and generate the figures.
+
+To reproduce the analyses, run the scripts in the order specified below:
+
+
+
+### 1. The Netherlands
+| Script | Description |
+|---|---|
+| `1. Baseline.R` | Defines the Dutch population at baseline (1 January 2020). |
+| `2. Hospitalizations.R` | Identifies COVID-19 hospitalisations. |
+| `3. Define risk category_full population.R` | Defines risk categories in the full population. |
+| `4. Define risk category_hosp patients.R` | Defines risk categories among hospitalised patients. |
+| `5. Define risk category_deceased patients.R` | Defines risk categories among deceased patients. |
+| `6. Results full population.R` | Analyses results for the full population. |
+| `7. Results hosp patients.R` | Analyses results for hospitalised patients. |
+| `8. Results deceased patients.R` | Analyses results for deceased patients. |
+| `run_all.R` | Runs the complete analysis pipeline for the Netherlands. |
+
+### 2. Norway
+| Script | Description |
+|---|---|
+| `1. Combine infections, hospitalizations and mortality.R` | Combines infection, hospitalisation and mortality data. |
+| `2. Define risk category.R` | Defines risk categories. |
+| `3. Add diseases to dataframe Baseline.R` | Adds chronic medical conditions to the baseline dataset. |
+| `4. Add diseases to dataframe Inf_hosp_mort.R` | Adds chronic medical conditions to the infection, hospitalisation and mortality dataset. |
+| `5. Analyses classifications.R` | Performs analyses of the risk classifications. |
+| `run_all.R` | Runs the complete analysis pipeline for Norway. |
+
+The aggregated data were added to the ``` data ``` folder for convenience.
