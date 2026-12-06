@@ -83,9 +83,29 @@ The following R Version and packages that were used to aggregate data:
 
 > https://cran.r-project.org/web/packages/data.table/index.html
 
+- readr R package Version 2.1.4
+
+> https://cran.r-project.org/package=readr
+
 - haven R package Version 2.5.2
 
 > https://cran.r-project.org/web/packages/haven/index.html
+
+- dplyr R package Version 1.1.1
+
+> https://cran.r-project.org/package=dplyr
+
+- tidyr R package Version 1.3.0
+
+> https://cran.r-project.org/package=tidyr
+
+- stringr R package Version 1.5.0
+
+> https://cran.r-project.org/package=stringr
+
+- caret R package Version 6.0-94
+
+> https://cran.r-project.org/package=caret
 
 - eeptools R package Version 1.2.5
 
@@ -95,7 +115,7 @@ The following R Version and packages that were used to aggregate data:
 
 > https://cran.r-project.org/web/packages/lubridate/vignettes/lubridate.html
 
-- ggplot2 R package Version 3.4.2
+- ggplot2 R package Version 3.4.1
 
 > https://cran.r-project.org/package=ggplot2
 
@@ -106,6 +126,39 @@ The following R Version and packages that were used to aggregate data:
 - tidyverse R package Version 2.0.0
 
 > https://cran.r-project.org/package=tidyverse
+
+- pROC R package Version 1.18.0
+
+> https://cran.r-project.org/package=pROC
+
+- RColorBrewer package Version 1.1-3
+
+> https://cran.r-project.org/package=RColorBrewer
+
+- gridExtra package Version 2.3
+
+> https://cran.r-project.org/package=gridExtra
+
+- UpSetR package Version 1.4.0
+
+> https://cran.r-project.org/package=UpSetR
+
+- grid package Version 4.2.3
+
+> https://cran.r-project.org/package=grid
+
+- flexible package Version 0.9.0
+
+> https://cran.r-project.org/package=flexible
+
+- cowplot package Version 1.1.1
+
+> https://cran.r-project.org/package=cowplot
+
+- scales package Version 1.2.1
+
+> https://cran.r-project.org/package=scales
+
 
 Access to the Remote Access Research Environment of Statistics Netherlands can be requested on 
 
